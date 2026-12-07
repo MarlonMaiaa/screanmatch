@@ -1,15 +1,22 @@
 package br.com.alura.screenmatch.model;
 
 import br.com.alura.screenmatch.service.ConsultaGemini;
+import jakarta.persistence.*;
 
 import java.util.Optional;
-
+@Entity
+@Table (name = "series")
 public class Serie {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private long id;
     private String titulo;
     private Integer totalTemporadas;
     private Double  avaliacao;
     private String atores;
+
+    @Enumerated(EnumType.STRING)
     private Categoria genero;
     private String poster;
     private String sinopse;
@@ -22,6 +29,15 @@ public class Serie {
         this.atores = dadosSerie.atores();
         this.poster = dadosSerie.Poster();
         this.sinopse = ConsultaGemini.obterTraducao(dadosSerie.Sinopse().trim());
+    }
+
+
+    public long getId() {
+        return id;
+    }
+
+    public void setId(long id) {
+        this.id = id;
     }
 
     public String getTitulo() {
